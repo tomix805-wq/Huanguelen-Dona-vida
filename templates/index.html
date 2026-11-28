@@ -14,9 +14,9 @@
 /* VARIABLES */
 
 :root {
-  --azul: #1769c2;
+  --Naranja-oscuro: rgb(252, 143, 16);
   --azul-claro: #2786d5;
-  --azul-oscuro: #082e5c;
+  --azul-oscuro: rgb(253, 157, 48);
   --azul-profundo: #103d73;
   --celeste: #eaf4ff;
   --celeste-fuerte: #a9dcff;
@@ -83,6 +83,23 @@ header {
   letter-spacing: .3px;
 }
 
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--azul-profundo);
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  background: rgba(20, 89, 165, .08);
+}
+
 nav {
   display: flex;
   align-items: center;
@@ -90,14 +107,70 @@ nav {
   gap: 18px;
 }
 
-nav a {
+nav a,
+.juegos-btn {
   color: var(--azul-profundo);
   font-size: 14px;
   font-weight: bold;
   transition: .2s;
+  text-decoration: none;
 }
 
-nav a:hover {
+nav a:hover,
+.juegos-btn:hover {
+  color: var(--azul-claro);
+}
+
+.juegos-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.juegos-container {
+  position: relative;
+}
+
+.juegos-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+  z-index: 1000;
+  margin-top: 8px;
+}
+
+.juegos-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+
+.juegos-container:hover .juegos-dropdown,
+.juegos-container:focus-within .juegos-dropdown {
+  display: block;
+}
+
+.juegos-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--azul-profundo);
+}
+
+.juegos-dropdown a:hover {
+  background: #eaf3ff;
   color: var(--azul-claro);
 }
 
@@ -947,25 +1020,78 @@ footer p {
    ADAPTACIÓN A CELULARES
 ========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
   header {
-    justify-content: center;
-    padding: 15px;
+    justify-content: space-between;
+    padding: 14px 18px;
+    position: sticky;
   }
 
   .logo {
-    text-align: center;
+    font-size: 18px;
+    text-align: left;
   }
 
-  nav {
-    justify-content: center;
-    gap: 12px;
+  .menu-toggle {
+    display: block;
   }
 
-  nav a {
-    font-size: 12px;
+  nav.menu-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    z-index: 999;
   }
+
+  nav.menu-principal.activo {
+    display: flex;
+  }
+
+  nav.menu-principal > a,
+  nav.menu-principal .juegos-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .juegos-dropdown {
+    position: static;
+    box-shadow: none;
+    background: #f3f7fc;
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    margin-top: 2px;
+  }
+
+  .juegos-container.abierto .juegos-dropdown {
+    display: block;
+  }
+
+  .juegos-container:hover .juegos-dropdown,
+  .juegos-container:focus-within .juegos-dropdown {
+    display: none;
+  }
+
+  .juegos-container.abierto .juegos-dropdown,
+  .juegos-container.abierto:focus-within .juegos-dropdown {
+    display: block;
+  }
+
+}
+
+@media (max-width: 600px) {
 
   .inicio {
     padding: 55px 6% 90px;
@@ -1716,16 +1842,30 @@ footer p {
 <header>
   <div class="logo">HUANGUELÉN DONA VIDA ❤️</div>
 
-  <nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuPrincipal">
+    ☰
+  </button>
+
+  <nav class="menu-principal" id="menuPrincipal">
     <a href="#inicio">Inicio</a>
     <a href="#sangre">Sangre</a>
     <a href="#cph">CPH</a>
     <a href="#curiosidades">Curiosidades</a>
-    <a href="#juego">Tablero</a>
-    <a href="#memotest">Memotest</a>
-    <a href="#preguntas">Trivia</a>
+
+    <div class="juegos-container" id="juegosContainer">
+      <button class="juegos-btn" id="juegosBtn" type="button" aria-expanded="false" aria-haspopup="true">
+        Juegos ▾
+      </button>
+
+      <div class="juegos-dropdown" id="juegosDropdown">
+        <a href="#juego">Tablero: el camino de la donación de CPH</a>
+        <a href="#memotest">Memotest de la donación</a>
+        <a href="#preguntas">Trivia sobre la donación</a>
+      </div>
+    </div>
+
     <a href="#galeria">Galería</a>
-    <a href="#calendario">Calendario</a>
+    <a href="#calendario-actividades">Actividades</a>
     <a href="#asistente">Asistente</a>
     <a href="#enlaces">Enlaces</a>
   </nav>
@@ -1930,28 +2070,28 @@ footer p {
   <h2>El camino de la donación de CPH</h2>
 
   <p>
-    Colocá las fichas en el orden correcto del recorrido. Podés arrastrarlas al tablero o seleccionar una y hacer clic donde corresponda.
+    Colocá las piezas en el orden correcto del recorrido. Podés arrastrarlas al tablero o seleccionar una y hacer clic donde corresponda.
   </p>
   <p class="aviso" style="margin-top:12px; margin-bottom:18px;">
-    Colocá las fichas en orden sobre el tablero: al soltarlas se quedan pegadas en el lugar donde las pongas. Si intentás colocar una ficha incorrecta o en un lugar ocupado, aparece una <strong>X</strong> y no se queda.
+    Las piezas aparecen mezcladas y sin número. Elegí la que corresponda a cada paso y colócala en el tablero; al soltarla se queda pegada en el lugar donde la pongas. Si intentás colocar una pieza incorrecta o en un lugar ocupado, aparece una <strong>X</strong> y no se queda.
   </p>
 
   <div class="juego">
     <div class="juego-cabecera">
       <strong>Tablero interactivo</strong>
-      <span class="estado" id="contador">Fichas colocadas: 0 de 12</span>
+      <span class="estado" id="contador">Piezas colocadas: 0 de 14</span>
     </div>
 
     <p id="mensajeTablero" class="mensaje-tablero" aria-live="polite">
-      Elegí una ficha para comenzar.
+      Elegí una pieza para comenzar.
     </p>
 
     <div class="tablero" id="tablero">
       <img src="assets/tablero.png" alt="Tablero de donación de CPH">
-      <div id="zonaFichas" aria-label="Fichas colocadas en el tablero"></div>
+      <div id="zonaFichas" aria-label="Piezas colocadas en el tablero"></div>
     </div>
 
-    <h3>Fichas disponibles</h3>
+    <h3>Piezas disponibles</h3>
     <div class="fichas" id="fichas"></div>
 
     <div class="juego-acciones">
@@ -2051,24 +2191,88 @@ footer p {
   </div>
 </section>
 
-<section id="calendario">
-  <span class="subtitulo">Agenda</span>
-  <h2>Calendario de actividades y efemérides</h2>
-  <p>Consultá las próximas colectas, jornadas y fechas importantes relacionadas con la donación de sangre, CPH, hemoterapia y salud.</p>
+<section id="calendario-actividades">
+  <h2>Próximas actividades</h2>
+  <p>Conocé las próximas actividades de Huanguelén Dona Vida.</p>
 
-  <div class="calendario-contenedor">
-    <div class="calendario-marco">
-      <iframe id="iframeCalendario" src="https://calendar.google.com/calendar/embed?src=REEMPLAZAR_ID_CALENDARIO&ctz=America%2FArgentina%2FBuenos_Aires" title="Calendario de actividades de Huanguelén Dona Vida" loading="lazy"></iframe>
-    </div>
-    <p class="calendario-nota">Para mostrar el calendario real, reemplazá <code>REEMPLAZAR_ID_CALENDARIO</code> por el ID público del calendario de Google. Mientras tanto, podés usar el botón de calendario para abrir Google Calendar.</p>
-
-    <div class="lista-efemerides" aria-label="Efemérides destacadas">
-      <div class="efemeride"><strong>9 de noviembre – Día Nacional del Donante Voluntario de Sangre</strong>Homenaje al descubrimiento de Luis Agote y a la donación voluntaria en Argentina.</div>
-      <div class="efemeride"><strong>14 de junio – Día Mundial del Donante de Sangre</strong>Fecha de concientización global sobre la importancia de la donación voluntaria y habitual.</div>
-      <div class="efemeride"><strong>21 de septiembre – Día Mundial del Donante de Médula Ósea</strong>Jornada para visibilizar la importancia del registro y la donación de CPH/médula ósea.</div>
-    </div>
+  <div id="lista-actividades">
+    <p>Cargando actividades...</p>
   </div>
 </section>
+
+<style>
+  #calendario-actividades {
+    padding: 35px 20px;
+  }
+
+  #lista-actividades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+  }
+
+  .actividad-publica {
+    padding: 20px;
+    border-radius: 14px;
+    background: #f1f7ff;
+    border-left: 4px solid #1769c2;
+  }
+
+  .actividad-publica h3 {
+    margin-top: 0;
+    color: #1769c2;
+  }
+</style>
+
+<script>
+async function cargarActividades() {
+  const contenedor = document.getElementById("lista-actividades");
+
+  try {
+    const respuesta = await fetch("/api/actividades");
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudieron cargar las actividades.");
+    }
+
+    const actividades = await respuesta.json();
+    contenedor.replaceChildren();
+
+    if (actividades.length === 0) {
+      const mensaje = document.createElement("p");
+      mensaje.textContent = "Todavía no hay actividades publicadas.";
+      contenedor.appendChild(mensaje);
+      return;
+    }
+
+    actividades.forEach(actividad => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "actividad-publica";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = actividad.titulo;
+
+      const descripcion = document.createElement("p");
+      descripcion.textContent = actividad.descripcion || "Más información próximamente.";
+
+      const fecha = document.createElement("p");
+      const [anio, mes, dia] = actividad.fecha.split("-");
+      fecha.textContent = `📅 ${dia}/${mes}/${anio}`;
+
+      const hora = document.createElement("p");
+      hora.textContent = `🕒 ${actividad.hora}`;
+
+      tarjeta.append(titulo, descripcion, fecha, hora);
+      contenedor.appendChild(tarjeta);
+    });
+
+  } catch (error) {
+    contenedor.textContent = "No se pudieron cargar las actividades en este momento.";
+  }
+}
+
+cargarActividades();
+</script>
 
 <section id="enlaces">
   <span class="subtitulo">Para seguir informándote</span>
@@ -2169,26 +2373,27 @@ footer p {
 const fichas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 const descripcionesFichas = {
-  1: "Inicio del recorrido: informate sobre la donación de CPH y resolvé tus dudas con fuentes confiables.",
-  2: "Conocé los requisitos y el proceso de inscripción en el registro de donantes de CPH.",
-  3: "Inscripción en el registro: se registran tus datos y se realiza la extracción de una muestra según corresponda.",
-  4: "Tus datos quedan disponibles para la búsqueda de compatibilidad con pacientes que lo necesiten.",
+  1: "Inicio del recorrido: informate sobre la donaci?n de CPH y resolv? tus dudas con fuentes confiables.",
+  2: "Conoc? los requisitos y el proceso de inscripci?n en el registro de donantes de CPH.",
+  3: "Inscripci?n en el registro: se registran tus datos y se realiza la extracci?n de una muestra seg?n corresponda.",
+  4: "Tus datos quedan disponibles para la b?squeda de compatibilidad con pacientes que lo necesiten.",
   5: "Si aparece una posible compatibilidad, el equipo de salud se contacta para continuar con estudios.",
-  6: "Se realizan evaluaciones y estudios específicos para confirmar la compatibilidad y la aptitud.",
-  7: "Recibís información clara sobre el proceso, tiempos y cuidados. Siempre podés consultar tus dudas.",
-  8: "Con la confirmación médica, se organiza la donación de forma segura y acompañada.",
-  9: "La donación se realiza según el método indicado por el equipo de salud.",
-  10: "La muestra/donación se prepara y traslada con los cuidados necesarios.",
+  6: "Se realizan evaluaciones y estudios espec?ficos para confirmar la compatibilidad y la aptitud.",
+  7: "Recib?s informaci?n clara sobre el proceso, tiempos y cuidados. Siempre pod?s consultar tus dudas.",
+  8: "Con la confirmaci?n m?dica, se organiza la donaci?n de forma segura y acompa?ada.",
+  9: "La donaci?n se realiza seg?n el m?todo indicado por el equipo de salud.",
+  10: "La muestra/donaci?n se prepara y traslada con los cuidados necesarios.",
   11: "El paciente recibe el trasplante en un centro especializado.",
-  12: "El seguimiento médico es importante tanto para el donante como para el paciente.",
-  13: "La donación puede representar una oportunidad de vida. Gracias por informarte y sumar conciencia.",
-  14: "Compartir información confiable también ayuda: invitá a otras personas a conocer sobre la donación."
+  12: "El seguimiento m?dico es importante tanto para el donante como para el paciente.",
+  13: "La donaci?n puede representar una oportunidad de vida. Gracias por informarte y sumar conciencia.",
+  14: "Compartir informaci?n confiable tambi?n ayuda: invit? a otras personas a conocer sobre la donaci?n."
 };
 
 const historial = [];
 
 let fichaSeleccionada = null;
 let modoCalibrar = false;
+let ordenFichas = [];
 
 const contenedorFichas = document.getElementById("fichas");
 const tablero = document.getElementById("tablero");
@@ -2199,6 +2404,19 @@ const mensajeTablero = document.getElementById("mensajeTablero");
 const btnReiniciar = document.getElementById("reiniciar");
 const btnDeshacer = document.getElementById("deshacer");
 const btnCalibrar = document.getElementById("calibrar");
+
+function mezclarFichas(arr) {
+  const copia = arr.slice();
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+function prepararFichas() {
+  ordenFichas = mezclarFichas(fichas);
+}
 
 function estaUsada(numero) {
   return historial.some((item) => item.numero === numero);
@@ -2233,24 +2451,24 @@ function actualizarEstado(texto, tipo) {
   }
 
   if (modoCalibrar) {
-    mensajeTablero.textContent = "Modo calibrar activo: hacé clic en el tablero para ver las coordenadas (x%, y%) del lugar correcto.";
+    mensajeTablero.textContent = "Modo calibrar activo: hac? clic en el tablero para ver las coordenadas (x%, y%) del lugar correcto.";
     return;
   }
 
   if (historial.length === 0) {
-    mensajeTablero.textContent = `Elegí la ficha ${fichaEsperada()} y colócala en su espacio correcto para comenzar.`;
+    mensajeTablero.textContent = "Eleg? una pieza y col?cala en el lugar que le corresponde para comenzar.";
   } else if (historial.length === fichas.length) {
-    mensajeTablero.textContent = `¡Excelente! Completaste las ${fichas.length} fichas del tablero.`;
+    mensajeTablero.textContent = `?Excelente! Completaste las ${fichas.length} piezas del tablero.`;
     mensajeTablero.classList.add("exito");
   } else if (fichaSeleccionada !== null) {
-    mensajeTablero.textContent = `Ficha ${fichaSeleccionada} seleccionada. Colócala en el tablero.`;
+    mensajeTablero.textContent = "Pieza seleccionada. Col?cala en el tablero.";
   } else {
-    mensajeTablero.textContent = `Siguiente ficha: ${fichaEsperada()}.`;
+    mensajeTablero.textContent = "Siguiente paso: eleg? la pieza correcta y col?cala en el tablero.";
   }
 }
 
 function mostrarError(numero, x = 50, y = 50, mensaje) {
-  actualizarEstado(mensaje || `La ficha ${numero} no corresponde acá. Probá con otra.`, "error");
+  actualizarEstado(mensaje || "Esa pieza no corresponde a este paso. Prob? con otra.", "error");
   tablero.classList.remove("activo");
   tablero.classList.add("error");
 
@@ -2260,7 +2478,7 @@ function mostrarError(numero, x = 50, y = 50, mensaje) {
   marca.className = "marca-error";
   marca.style.left = posX + "%";
   marca.style.top = posY + "%";
-  marca.textContent = "✕";
+  marca.textContent = "?";
   marca.setAttribute("aria-hidden", "true");
   zonaFichas.appendChild(marca);
   setTimeout(() => marca.remove(), 900);
@@ -2276,13 +2494,13 @@ function mostrarError(numero, x = 50, y = 50, mensaje) {
 function dibujarFichas() {
   contenedorFichas.innerHTML = "";
 
-  fichas.forEach((numero) => {
+  ordenFichas.forEach((numero) => {
     const ficha = document.createElement("button");
     ficha.type = "button";
     ficha.className = "ficha";
     ficha.dataset.numero = String(numero);
-    ficha.title = `Ficha ${numero}`;
-    ficha.setAttribute("aria-label", `Ficha ${numero}`);
+    ficha.title = "Pieza del recorrido";
+    ficha.setAttribute("aria-label", "Pieza del recorrido");
 
     const usada = estaUsada(numero);
     if (usada) ficha.classList.add("usada");
@@ -2290,7 +2508,7 @@ function dibujarFichas() {
 
     const img = document.createElement("img");
     img.src = rutaFicha(numero);
-    img.alt = `Ficha ${numero}`;
+    img.alt = "Pieza del recorrido";
     img.draggable = false;
     ficha.appendChild(img);
 
@@ -2328,7 +2546,7 @@ function dibujarColocadas() {
   zonaFichas.querySelectorAll(".ficha-colocada").forEach((el) => el.remove());
   colocadas.innerHTML = "";
 
-  historial.forEach((item) => {
+  historial.forEach((item, index) => {
     const marca = document.createElement("div");
     marca.className = "ficha-colocada";
     marca.style.left = item.x + "%";
@@ -2336,13 +2554,13 @@ function dibujarColocadas() {
 
     const img = document.createElement("img");
     img.src = rutaFicha(item.numero);
-    img.alt = `Ficha ${item.numero} colocada`;
+    img.alt = `Pieza colocada en el paso ${index + 1}`;
     marca.appendChild(img);
     zonaFichas.appendChild(marca);
 
     const etiqueta = document.createElement("span");
     etiqueta.className = "etiqueta";
-    etiqueta.textContent = `✓ Ficha ${item.numero}`;
+    etiqueta.textContent = `? Paso ${index + 1}`;
     colocadas.appendChild(etiqueta);
   });
 }
@@ -2356,14 +2574,14 @@ function colocarFicha(numero, x = 50, y = 50) {
   const esperada = fichaEsperada();
 
   if (numero !== esperada) {
-    mostrarError(numero, posX, posY, `La ficha ${numero} no es la correcta ahora. Te toca la ficha ${esperada}.`);
+    mostrarError(numero, posX, posY, "Esa pieza no corresponde a este paso. Prob? con otra.");
     fichaSeleccionada = null;
     dibujarFichas();
     return;
   }
 
   if (hayFichaCerca(posX, posY)) {
-    mostrarError(numero, posX, posY, "Ese lugar ya está ocupado. Colocá la ficha en otro lugar.");
+    mostrarError(numero, posX, posY, "Ese lugar ya est? ocupado. Coloc? la pieza en otro lugar.");
     fichaSeleccionada = null;
     dibujarFichas();
     return;
@@ -2376,9 +2594,9 @@ function colocarFicha(numero, x = 50, y = 50) {
 
   const descripcion = descripcionesFichas[numero] || "";
   if (historial.length === fichas.length) {
-    actualizarEstado(`¡Excelente! Completaste el recorrido. ${descripcion}`, "exito");
+    actualizarEstado(`?Excelente! Completaste el recorrido. ${descripcion}`, "exito");
   } else {
-    actualizarEstado(`Ficha ${numero} colocada correctamente. ${descripcion}`, "exito");
+    actualizarEstado(`Pieza colocada correctamente. ${descripcion}`, "exito");
   }
 }
 
@@ -2427,7 +2645,7 @@ tablero.addEventListener("click", (evento) => {
     marca.style.left = x + "%";
     marca.style.top = y + "%";
     marca.style.background = "rgba(23, 105, 194, 0.92)";
-    marca.textContent = "•";
+    marca.textContent = "?";
     marca.title = `x:${x} y:${y}`;
     zonaFichas.appendChild(marca);
     setTimeout(() => marca.remove(), 1200);
@@ -2438,7 +2656,7 @@ tablero.addEventListener("click", (evento) => {
   if (fichaSeleccionada === null) {
     const esperada = fichaEsperada();
     actualizarEstado(
-      esperada ? `Primero seleccioná la ficha ${esperada}.` : "Ya completaste el tablero.",
+      esperada ? "Primero seleccion? una pieza." : "Ya completaste el tablero.",
       esperada ? "error" : "exito"
     );
     return;
@@ -2464,10 +2682,12 @@ btnCalibrar.addEventListener("click", () => {
 btnReiniciar.addEventListener("click", () => {
   historial.length = 0;
   fichaSeleccionada = null;
+  prepararFichas();
   dibujarColocadas();
   dibujarFichas();
 });
 
+prepararFichas();
 dibujarColocadas();
 dibujarFichas();
 
@@ -3020,17 +3240,12 @@ mostrarPregunta();
   }
 
   function abrirCalendario() {
-    const seccionCalendario = document.getElementById("calendario");
+    const seccionCalendario = document.getElementById("calendario-actividades") || document.getElementById("calendario");
     if (seccionCalendario) {
       seccionCalendario.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    const url = GOOGLE_CALENDAR_URL;
-    if (url.includes("REEMPLAZAR_ID_CALENDARIO")) {
-      window.open("https://calendar.google.com/", "_blank", "noopener,noreferrer");
-      return;
-    }
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open("https://calendar.google.com/", "_blank", "noopener,noreferrer");
   }
 
   if (botonCalendario) botonCalendario.addEventListener("click", abrirCalendario);
@@ -3191,7 +3406,7 @@ mostrarPregunta();
     }
 
     if (t.includes("calendario") || t.includes("actividad") || t.includes("jornada") || t.includes("colecta") || t.includes("efemer")) {
-      return "Podés consultar el calendario de actividades y efemérides en la sección Calendario del sitio. Cuando el calendario oficial de Google esté conectado, se verán las próximas fechas y colectas.";
+      return "Podés consultar las próximas actividades en la sección Actividades del sitio, donde se publican las fechas y horarios de Huanguelén Dona Vida.";
     }
     if (t.includes("foto") || t.includes("galeria") || t.includes("drive")) {
       return "Podés ver la galería de fotos en la sección Galería del sitio, organizada por campañas.";
@@ -3233,6 +3448,82 @@ mostrarPregunta();
   });
 })();
 
+</script>
+
+<script>
+(() => {
+  const menuToggle = document.getElementById("menuToggle");
+  const menuPrincipal = document.getElementById("menuPrincipal");
+  const juegosContainer = document.getElementById("juegosContainer");
+  const juegosBtn = document.getElementById("juegosBtn");
+
+  if (!menuToggle || !menuPrincipal || !juegosContainer || !juegosBtn) return;
+
+  function cerrarJuegos() {
+    juegosContainer.classList.remove("abierto");
+    juegosBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function cerrarMenu() {
+    menuPrincipal.classList.remove("activo");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    cerrarJuegos();
+  }
+
+  menuToggle.addEventListener("click", () => {
+    const abierto = menuPrincipal.classList.toggle("activo");
+    menuToggle.textContent = abierto ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+    menuToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    if (!abierto) cerrarJuegos();
+  });
+
+  juegosBtn.addEventListener("click", (e) => {
+    if (window.innerWidth > 768) return;
+    e.preventDefault();
+    const abierto = juegosContainer.classList.toggle("abierto");
+    juegosBtn.setAttribute("aria-expanded", abierto ? "true" : "false");
+  });
+
+  menuPrincipal.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      if (window.innerWidth <= 768) cerrarMenu();
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (window.innerWidth > 768) return;
+    if (!menuPrincipal.classList.contains("activo")) return;
+    if (menuPrincipal.contains(e.target) || menuToggle.contains(e.target)) return;
+    cerrarMenu();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (juegosContainer.classList.contains("abierto")) {
+        cerrarJuegos();
+        juegosBtn.focus();
+        return;
+      }
+      if (menuPrincipal.classList.contains("activo")) {
+        cerrarMenu();
+        menuToggle.focus();
+      }
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+      menuPrincipal.classList.remove("activo");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú");
+      cerrarJuegos();
+    }
+  });
+})();
 </script>
 
 </body>

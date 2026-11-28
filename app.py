@@ -1,4 +1,3 @@
-
 from flask import (
     Flask, jsonify, render_template, request,
     session, redirect, url_for
@@ -24,7 +23,7 @@ app.secret_key = os.environ.get(
 
 ADMIN_PASSWORD = os.environ.get(
     "ADMIN_PASSWORD",
-    "CAMBIAR-ESTA-CLAVE"
+    "Pelu1707"
 )
 
 CARPETA_PROYECTO = Path(__file__).resolve().parent
