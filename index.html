@@ -2439,7 +2439,7 @@ function hayFichaCerca(x, y) {
 }
 
 function actualizarEstado(texto, tipo) {
-  contador.textContent = `Fichas colocadas: ${historial.length} de ${fichas.length}`;
+  contador.textContent = `Piezas colocadas: ${historial.length} de ${fichas.length}`;
   btnDeshacer.disabled = historial.length === 0;
 
   mensajeTablero.classList.remove("exito", "error");
